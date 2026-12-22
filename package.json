@@ -1,0 +1,31 @@
+{
+    "name": "k8sdockside-victoriametrics-plugin",
+    "version": "1.0.0",
+    "private": true,
+    "description": "The VictoriaMetrics plugin for K8s Dockside: the metrics pipeline, storage, cardinality, queries and alerts, with the same graphs as the Prometheus plugin.",
+    "license": "Apache-2.0",
+    "author": "K8s Dockside",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/k8sdockside/victoriametrics"
+    },
+    "type": "module",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "build": "k8sdockside-plugin build",
+        "watch": "k8sdockside-plugin watch",
+        "preview": "node scripts/preview.mjs",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "check": "npm run typecheck && npm run test && k8sdockside-plugin check"
+    },
+    "devDependencies": {
+        "@k8sdockside/plugin-sdk": "^1.1.0",
+        "esbuild": "0.28.2",
+        "happy-dom": "^21.0.4",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
+}

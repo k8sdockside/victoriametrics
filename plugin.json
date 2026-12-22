@@ -1,0 +1,507 @@
+{
+    "$schema": "https://raw.githubusercontent.com/k8sdockside/k8sdockside/main/docs/plugin.schema.json",
+    "id": "victoriametrics",
+    "name": "VictoriaMetrics",
+    "version": "1.0.0",
+    "minAppVersion": "0.1.36",
+    "tagline": "the metrics pipeline, end to end: scraping, storage, cardinality, queries and alerts",
+    "logo": "logo.svg",
+    "icon": "gauge",
+    "category": "observability",
+    "docs": "https://docs.victoriametrics.com/",
+    "author": "K8s Dockside",
+    "authorUrl": "https://github.com/k8sdockside",
+    "links": [
+        {
+            "label": "victoriametrics.com",
+            "url": "https://victoriametrics.com/"
+        },
+        {
+            "label": "Documentation",
+            "url": "https://docs.victoriametrics.com/"
+        },
+        {
+            "label": "Operator",
+            "url": "https://docs.victoriametrics.com/operator/"
+        },
+        {
+            "label": "GitHub",
+            "url": "https://github.com/VictoriaMetrics/VictoriaMetrics"
+        },
+        {
+            "label": "Plugin source",
+            "url": "https://github.com/k8sdockside/victoriametrics"
+        }
+    ],
+    "description": "VictoriaMetrics stores Prometheus metrics and answers PromQL. This plugin follows a sample through it: scraped by vmagent, written to storage, read by queries and rules.\n\nThe Overview opens with a verdict and a live drawing of that pipeline, then the same tiles, scrape health, firing alerts and alert timeline as the Prometheus plugin, read with the same queries or their closest match. Where a Prometheus runs in the same cluster and its own metrics are stored here, both are drawn on the same axes.\n\nThe other pages are about VictoriaMetrics itself. Storage shows what fills the disk, when it will be full and how well samples compress. Ingestion draws every scrape target as a square, says why each one that is down is down, and shows vmagent's queue. Cardinality maps which metrics and labels make the most series, and which of them nobody queries. Queries ranks the queries by the time and memory they take. Alerts & rules shows every rule vmalert runs and what it costs.\n\nIt finds installs made by the operator and by the Helm charts. The graphs are read through the metrics source set for the cluster. The target, cardinality, query and rule lists are read from VictoriaMetrics itself, through the API server.",
+    "requires": [
+        {
+            "kind": "services",
+            "label": "VictoriaMetrics",
+            "selector": "app.kubernetes.io/name in (vmsingle, vmselect, vminsert, vmstorage, vmagent, victoria-metrics-single, victoria-metrics-cluster, victoria-metrics-agent)"
+        },
+        {
+            "kind": "crd:vmsingles.operator.victoriametrics.com",
+            "label": "VictoriaMetrics operator",
+            "optional": true
+        }
+    ],
+    "overview": {
+        "entry": "overview.html"
+    },
+    "views": [
+        {
+            "id": "storage",
+            "label": "Storage",
+            "icon": "database",
+            "type": "custom",
+            "entry": "storage.html"
+        },
+        {
+            "id": "ingestion",
+            "label": "Ingestion & targets",
+            "icon": "download",
+            "type": "custom",
+            "entry": "ingestion.html"
+        },
+        {
+            "id": "cardinality",
+            "label": "Cardinality",
+            "icon": "layers",
+            "type": "custom",
+            "entry": "cardinality.html"
+        },
+        {
+            "id": "queries",
+            "label": "Queries",
+            "icon": "search",
+            "type": "custom",
+            "entry": "queries.html"
+        },
+        {
+            "id": "alerts",
+            "label": "Alerts & rules",
+            "icon": "bell",
+            "type": "custom",
+            "entry": "alerts.html"
+        },
+        {
+            "id": "vmsingles",
+            "label": "VMSingles",
+            "icon": "server",
+            "kind": "crd:vmsingles.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmclusters",
+            "label": "VMClusters",
+            "icon": "layers",
+            "kind": "crd:vmclusters.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmagents",
+            "label": "VMAgents",
+            "icon": "share",
+            "kind": "crd:vmagents.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmalerts",
+            "label": "VMAlerts",
+            "icon": "bell",
+            "kind": "crd:vmalerts.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmalertmanagers",
+            "label": "VMAlertmanagers",
+            "icon": "bell",
+            "kind": "crd:vmalertmanagers.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmauths",
+            "label": "VMAuths",
+            "icon": "lock",
+            "kind": "crd:vmauths.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmservicescrapes",
+            "label": "Service scrapes",
+            "icon": "share",
+            "kind": "crd:vmservicescrapes.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmpodscrapes",
+            "label": "Pod scrapes",
+            "icon": "box",
+            "kind": "crd:vmpodscrapes.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmnodescrapes",
+            "label": "Node scrapes",
+            "icon": "server",
+            "kind": "crd:vmnodescrapes.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmstaticscrapes",
+            "label": "Static scrapes",
+            "icon": "sliders",
+            "kind": "crd:vmstaticscrapes.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmprobes",
+            "label": "Probes",
+            "icon": "search",
+            "kind": "crd:vmprobes.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmscrapeconfigs",
+            "label": "Scrape configs",
+            "icon": "sliders",
+            "kind": "crd:vmscrapeconfigs.operator.victoriametrics.com"
+        },
+        {
+            "id": "vmrules",
+            "label": "Rules",
+            "icon": "policy",
+            "kind": "crd:vmrules.operator.victoriametrics.com"
+        }
+    ],
+    "cards": [
+        {
+            "label": "VMSingles",
+            "kind": "crd:vmsingles.operator.victoriametrics.com",
+            "groupBy": "status.updateStatus",
+            "tones": {
+                "operational": "ok",
+                "expanding": "warn",
+                "failed": "error",
+                "paused": "info"
+            }
+        },
+        {
+            "label": "VMClusters",
+            "kind": "crd:vmclusters.operator.victoriametrics.com",
+            "groupBy": "status.updateStatus",
+            "tones": {
+                "operational": "ok",
+                "expanding": "warn",
+                "failed": "error",
+                "paused": "info"
+            }
+        },
+        {
+            "label": "VMAgents",
+            "kind": "crd:vmagents.operator.victoriametrics.com",
+            "groupBy": "status.updateStatus",
+            "tones": {
+                "operational": "ok",
+                "expanding": "warn",
+                "failed": "error",
+                "paused": "info"
+            }
+        },
+        {
+            "label": "VMAlerts",
+            "kind": "crd:vmalerts.operator.victoriametrics.com",
+            "groupBy": "status.updateStatus",
+            "tones": {
+                "operational": "ok",
+                "expanding": "warn",
+                "failed": "error",
+                "paused": "info"
+            }
+        }
+    ],
+    "charts": [
+        {
+            "id": "targets-by-job",
+            "label": "Scrape targets by job",
+            "attach": "overview",
+            "unit": "count",
+            "legend": "job",
+            "description": "How many targets each job has. The same query as the Prometheus plugin.",
+            "query": "count by (job) (up)"
+        },
+        {
+            "id": "targets-up-by-job",
+            "label": "Scrape targets up by job",
+            "attach": "overview",
+            "unit": "count",
+            "legend": "job",
+            "description": "How many of each job's targets answered their last scrape. The same query as the Prometheus plugin.",
+            "query": "sum by (job) (up)"
+        },
+        {
+            "id": "alerts-active",
+            "label": "Active alerts",
+            "attach": "overview",
+            "unit": "count",
+            "description": "Every alert pending or firing, which vmalert writes back as ALERTS when it has a remote write address. The same query as the Prometheus plugin.",
+            "query": "max by (alertname, alertstate, severity, namespace) (ALERTS)"
+        },
+        {
+            "id": "targets-down",
+            "label": "Targets down",
+            "attach": "overview",
+            "unit": "count",
+            "description": "Targets that did not answer their last scrape. The same query as the Prometheus plugin.",
+            "query": "count(up == 0) or vector(0)"
+        },
+        {
+            "id": "samples-ingested",
+            "label": "Samples ingested",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "engine",
+            "description": "Samples written per second. A Prometheus in the same cluster is drawn beside it when its own metrics are stored here.",
+            "query": "label_replace(sum(rate(vm_rows_inserted_total[5m])), \"engine\", \"VictoriaMetrics\", \"\", \"\") or label_replace(sum(rate(prometheus_tsdb_head_samples_appended_total[5m])), \"engine\", \"Prometheus\", \"\", \"\")"
+        },
+        {
+            "id": "head-series",
+            "label": "Active series",
+            "attach": "overview",
+            "unit": "count",
+            "legend": "engine",
+            "description": "Series that got a sample in the last hour, against the series in a Prometheus head block. On a cluster with replication each copy is counted.",
+            "query": "label_replace(sum(vm_cache_entries{type=\"storage/hour_metric_ids\"}), \"engine\", \"VictoriaMetrics\", \"\", \"\") or label_replace(sum(prometheus_tsdb_head_series), \"engine\", \"Prometheus\", \"\", \"\")"
+        },
+        {
+            "id": "tsdb-disk",
+            "label": "Data on disk",
+            "attach": "overview",
+            "unit": "bytes",
+            "legend": "engine",
+            "description": "Samples and index on disk, against the blocks of a Prometheus. The two may keep data for different lengths of time.",
+            "query": "label_replace(sum(vm_data_size_bytes), \"engine\", \"VictoriaMetrics\", \"\", \"\") or label_replace(sum(prometheus_tsdb_storage_blocks_bytes), \"engine\", \"Prometheus\", \"\", \"\")"
+        },
+        {
+            "id": "tsdb-volume-full",
+            "label": "VictoriaMetrics volumes full",
+            "attach": "overview",
+            "unit": "percent",
+            "legend": "persistentvolumeclaim",
+            "description": "How full each VictoriaMetrics volume is, as the kubelet measures it.",
+            "query": "max by (persistentvolumeclaim) (kubelet_volume_stats_used_bytes{persistentvolumeclaim=~\".*(vmsingle|vmstorage|victoria-metrics).*\"} / kubelet_volume_stats_capacity_bytes{persistentvolumeclaim=~\".*(vmsingle|vmstorage|victoria-metrics).*\"})"
+        },
+        {
+            "id": "vm-bytes-per-sample",
+            "label": "Bytes per sample",
+            "attach": "overview",
+            "unit": "",
+            "legend": "engine",
+            "description": "What one stored sample costs on disk, index not counted. Lower is better compression. Prometheus is measured from its last compactions.",
+            "query": "label_replace(sum(vm_data_size_bytes{type!~\"indexdb.*\"}) / sum(vm_rows{type!~\"indexdb.*\"}), \"engine\", \"VictoriaMetrics\", \"\", \"\") or label_replace(sum(rate(prometheus_tsdb_compaction_chunk_size_bytes_sum[6h])) / sum(rate(prometheus_tsdb_compaction_chunk_samples_sum[6h])), \"engine\", \"Prometheus\", \"\", \"\")"
+        },
+        {
+            "id": "vm-disk-used",
+            "label": "Disk used by instance",
+            "attach": "overview",
+            "unit": "percent",
+            "legend": "instance",
+            "description": "Data against the space VictoriaMetrics may still use, per storage instance. At 100% it turns read-only.",
+            "query": "sum by (instance) (vm_data_size_bytes) / (sum by (instance) (vm_data_size_bytes) + sum by (instance) (vm_free_disk_space_bytes - vm_free_disk_space_limit_bytes))"
+        },
+        {
+            "id": "vm-disk-parts",
+            "label": "What the disk holds",
+            "attach": "overview",
+            "unit": "bytes",
+            "legend": "series",
+            "description": "Samples, the inverted index that finds them, and the space left.",
+            "query": "label_replace(sum(vm_data_size_bytes{type!~\"indexdb.*\"}), \"series\", \"samples\", \"\", \"\") or label_replace(sum(vm_data_size_bytes{type=~\"indexdb.*\"}), \"series\", \"index\", \"\", \"\") or label_replace(sum(vm_free_disk_space_bytes - vm_free_disk_space_limit_bytes), \"series\", \"free\", \"\", \"\")"
+        },
+        {
+            "id": "vm-churn",
+            "label": "New series",
+            "attach": "overview",
+            "unit": "ops/s",
+            "description": "Series seen for the first time, per second. A high rate that lasts means a label that keeps changing, such as a pod name or a request id.",
+            "query": "sum(rate(vm_new_timeseries_created_total[5m]))"
+        },
+        {
+            "id": "vm-slow-inserts",
+            "label": "Slow inserts",
+            "attach": "overview",
+            "unit": "percent",
+            "description": "Samples whose series was not in the cache. Above 5% for long usually means too little memory for the active series.",
+            "query": "max(rate(vm_slow_row_inserts_total[5m]) / rate(vm_rows_added_to_storage_total[5m]))"
+        },
+        {
+            "id": "vm-protocols",
+            "label": "Samples by protocol",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "type",
+            "description": "How samples arrive: Prometheus remote write, InfluxDB, OpenTelemetry, Graphite and the rest.",
+            "query": "topk(8, sum by (type) (rate(vm_rows_inserted_total[5m])) > 0)"
+        },
+        {
+            "id": "vm-merges",
+            "label": "Background merges",
+            "attach": "overview",
+            "unit": "count",
+            "legend": "type",
+            "description": "Merges running now. They compact small parts into big ones, which is what makes queries fast and data small.",
+            "query": "sum by (type) (vm_active_merges)"
+        },
+        {
+            "id": "vm-cache-miss",
+            "label": "Cache misses",
+            "attach": "overview",
+            "unit": "percent",
+            "legend": "type",
+            "description": "The caches that miss most.",
+            "query": "topk(6, max by (type) (rate(vm_cache_misses_total[5m]) / rate(vm_cache_requests_total[5m])))"
+        },
+        {
+            "id": "vm-query-rate",
+            "label": "Queries by API",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "path",
+            "description": "Read requests per second, by API.",
+            "query": "topk(8, sum by (path) (rate(vm_http_requests_total{path=~\".*/api/v1/(query|query_range|series|labels|label/.*|export.*)\"}[5m])))"
+        },
+        {
+            "id": "vm-query-latency",
+            "label": "Query duration, p99",
+            "attach": "overview",
+            "unit": "seconds",
+            "legend": "path",
+            "description": "99 of 100 requests finish within this, by API.",
+            "query": "topk(6, max by (path) (vm_request_duration_seconds{quantile=\"0.99\",path=~\".*/api/v1/.*\"}))"
+        },
+        {
+            "id": "vm-query-trouble",
+            "label": "Slow and failed queries",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "series",
+            "description": "Queries that took longer than -search.logSlowQueryDuration (5s by default), and requests answered with an error.",
+            "query": "label_replace(sum(rate(vm_slow_queries_total[5m])), \"series\", \"slow\", \"\", \"\") or label_replace(sum(rate(vm_http_request_errors_total{path=~\".*/api/v1/(query|query_range|series|labels|label/.*|export.*)\"}[5m])), \"series\", \"failed\", \"\", \"\")"
+        },
+        {
+            "id": "vm-memory",
+            "label": "Memory used",
+            "attach": "overview",
+            "unit": "percent",
+            "legend": "job",
+            "description": "Resident memory against what each component may use, the fullest instance of each.",
+            "query": "max by (job) (process_resident_memory_bytes / vm_available_memory_bytes)"
+        },
+        {
+            "id": "vm-agent-flow",
+            "label": "vmagent in and out",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "series",
+            "description": "Samples vmagent scrapes and receives, against those it sends on. Sending to two addresses counts twice.",
+            "query": "label_replace(sum(rate(vm_promscrape_scraped_samples_sum[5m])), \"series\", \"scraped\", \"\", \"\") or label_replace(sum(rate(vmagent_rows_inserted_total[5m])), \"series\", \"pushed to it\", \"\", \"\") or label_replace(sum(rate(vmagent_remotewrite_block_size_rows_sum[5m])), \"series\", \"sent on\", \"\", \"\")"
+        },
+        {
+            "id": "vm-agent-queue",
+            "label": "vmagent queue",
+            "attach": "overview",
+            "unit": "bytes",
+            "legend": "url",
+            "description": "Data waiting to be sent, per remote write address. It should hover near zero; a queue that grows means the storage cannot be reached or cannot keep up.",
+            "query": "sum by (url) (vmagent_remotewrite_pending_data_bytes)"
+        },
+        {
+            "id": "vm-agent-trouble",
+            "label": "Scrape and send trouble",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "series",
+            "description": "What goes wrong on the way in. A dropped block is data lost for good.",
+            "query": "label_replace(sum(rate(vm_promscrape_scrapes_failed_total[5m])), \"series\", \"scrapes failed\", \"\", \"\") or label_replace(sum(rate(vm_promscrape_scrapes_timed_out_total[5m])), \"series\", \"scrapes timed out\", \"\", \"\") or label_replace(sum(rate(vmagent_remotewrite_retries_count_total[5m])), \"series\", \"sends retried\", \"\", \"\") or label_replace(sum(rate(vmagent_remotewrite_packets_dropped_total[5m])), \"series\", \"blocks dropped\", \"\", \"\")"
+        },
+        {
+            "id": "vm-alert-work",
+            "label": "Rule evaluations",
+            "attach": "overview",
+            "unit": "ops/s",
+            "legend": "series",
+            "description": "Rules vmalert evaluates per second, those that failed, and group rounds skipped because the last one was still running.",
+            "query": "label_replace(sum(rate(vmalert_execution_total[5m])), \"series\", \"evaluated\", \"\", \"\") or label_replace(sum(rate(vmalert_execution_errors_total[5m])), \"series\", \"failed\", \"\", \"\") or label_replace(sum(rate(vmalert_iteration_missed_total[5m])), \"series\", \"rounds missed\", \"\", \"\")"
+        },
+        {
+            "id": "vm-warnings",
+            "label": "Things that must be zero",
+            "attach": "overview",
+            "unit": "count",
+            "legend": "series",
+            "description": "Storage instances that stopped accepting data or cannot be reached, and configuration that was refused and is not in force.",
+            "query": "label_replace(sum(vm_storage_is_read_only), \"series\", \"read-only storage\", \"\", \"\") or label_replace(count(vm_rpc_vmstorage_is_reachable == 0), \"series\", \"unreachable storage\", \"\", \"\") or label_replace(count(vm_promscrape_config_last_reload_successful == 0), \"series\", \"vmagent config rejected\", \"\", \"\") or label_replace(count(vmalert_config_last_reload_successful == 0), \"series\", \"vmalert config rejected\", \"\", \"\")"
+        }
+    ],
+    "ui": {
+        "kinds": [
+            "services",
+            "deployments",
+            "statefulsets",
+            "daemonsets"
+        ],
+        "services": [
+            {
+                "id": "single",
+                "label": "Single-node VictoriaMetrics",
+                "selector": "app.kubernetes.io/name in (vmsingle, victoria-metrics-single)",
+                "port": "http",
+                "paths": [
+                    "/api/v1/status/tsdb",
+                    "/api/v1/status/top_queries",
+                    "/api/v1/status/active_queries",
+                    "/api/v1/targets"
+                ]
+            },
+            {
+                "id": "select",
+                "label": "vmselect",
+                "selector": "app.kubernetes.io/name=vmselect",
+                "port": "http",
+                "paths": [
+                    "/select/0/prometheus/api/v1/status/tsdb",
+                    "/api/v1/status/top_queries",
+                    "/api/v1/status/active_queries"
+                ]
+            },
+            {
+                "id": "select-chart",
+                "label": "vmselect from the cluster chart",
+                "selector": "app.kubernetes.io/name=victoria-metrics-cluster,app.kubernetes.io/component=vmselect",
+                "port": "http",
+                "paths": [
+                    "/select/0/prometheus/api/v1/status/tsdb",
+                    "/api/v1/status/top_queries",
+                    "/api/v1/status/active_queries"
+                ]
+            },
+            {
+                "id": "agent",
+                "label": "vmagent",
+                "selector": "app.kubernetes.io/name in (vmagent, victoria-metrics-agent)",
+                "port": "http",
+                "paths": [
+                    "/api/v1/targets"
+                ]
+            },
+            {
+                "id": "alert",
+                "label": "vmalert",
+                "selector": "app.kubernetes.io/name=vmalert",
+                "port": "http",
+                "paths": [
+                    "/api/v1/rules"
+                ]
+            },
+            {
+                "id": "alert-chart",
+                "label": "vmalert from the alert chart",
+                "selector": "app.kubernetes.io/name=victoria-metrics-alert,app.kubernetes.io/component!=alertmanager",
+                "port": "http",
+                "paths": [
+                    "/api/v1/rules"
+                ]
+            }
+        ]
+    }
+}
